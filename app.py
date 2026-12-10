@@ -21,9 +21,9 @@ st.write(df.isnull().sum())
 for col in df.columns:
     if df[col].isnull().any():
         if df[col].dtype == "object":
-            df[col] = df[col].fillna(df[col].mode()[0])
-        else:
             df[col] = df[col].fillna(df[col].median())
+        else:
+            df[col] = df[col].fillna(df[col].mode()[0])
 st.write("Dataset after cleaning missing vals:")
 st.write(df.isnull().sum())
 # Mean median mode
